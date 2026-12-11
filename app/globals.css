@@ -1,0 +1,270 @@
+/* ============================================================
+   Design tokens — Figma "Porto2.0" palette (swatches 3:2, 3:3, 3:4)
+   ============================================================ */
+:root {
+  --c-black: #000000;
+  --c-main: #d4daff;
+  --c-accent: #5341c5;
+  --c-white: #ffffff;
+  --c-muted: #d9d9d9;
+  --c-line: rgba(212, 218, 255, 0.55);
+
+  --font-sans: var(--font-heros), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Grid line patterns (Figma: 12px dash / 12px gap) */
+  --dash-h: repeating-linear-gradient(90deg, var(--c-line) 0 12px, transparent 12px 24px);
+  --dash-v: repeating-linear-gradient(180deg, var(--c-line) 0 12px, transparent 12px 24px);
+  /* Mobile side gutter — full-bleed rules extend by this much */
+  --gutter: clamp(16px, 5.2vw, 40px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--c-black);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--c-black);
+  color: var(--c-white);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+p,
+h1,
+h2,
+h3,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  background: var(--c-accent);
+  color: var(--c-white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-main);
+  outline-offset: 4px;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   Cursor — simple white triangle arrow
+   ============================================================ */
+@media (pointer: fine) {
+  html,
+  body {
+    cursor: url("/cursor.svg") 3 2, auto;
+  }
+  a,
+  button,
+  [role="button"],
+  label,
+  summary {
+    cursor: url("/cursor-hover.svg") 3 2, pointer;
+  }
+}
+
+/* ============================================================
+   Stage — reproduces the Figma frame coordinate system.
+   Children are positioned in design pixels via var(--u),
+   which scales with the stage width (max = design width).
+   ============================================================ */
+.stage {
+  --base: 1440;
+  --height: 1024;
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--base) * 1px);
+  margin-inline: auto;
+  aspect-ratio: var(--base) / var(--height);
+  container-type: inline-size;
+}
+
+.stage > * {
+  --u: calc(100cqw / var(--base));
+}
+
+.stage-wrap {
+  position: relative;
+  width: 100%;
+  background: var(--c-black);
+  /* Artwork may bleed past its frame (as in Figma); never let it widen the page */
+  overflow-x: clip;
+}
+
+/* Absolutely positioned element inside a stage */
+.abs {
+  position: absolute;
+  left: calc(var(--x, 0) * var(--u));
+  top: calc(var(--y, 0) * var(--u));
+}
+
+/* Grid lines (Figma "Line" nodes: 1px #D4DAFF, 12px dash / 12px gap) */
+.line {
+  position: absolute;
+  pointer-events: none;
+  left: calc(var(--x, 0) * var(--u));
+  top: calc(var(--y, 0) * var(--u));
+}
+.line--h {
+  width: calc(var(--len) * var(--u));
+  height: 1px;
+  background: var(--dash-h);
+  background-position: -6px 0;
+}
+.line--v {
+  height: calc(var(--len) * var(--u));
+  width: 1px;
+  background: var(--dash-v);
+  background-position: 0 -6px;
+}
+/* Rules that run out to the edge(s) of the page (the stage is centred, so
+   the viewport edges sit at 50% +/- 50vw; the wrapper clips any overshoot) */
+.line--h.line--full {
+  left: 50%;
+  width: 100vw;
+  translate: -50% 0;
+}
+.line--h.line--right {
+  width: calc(50% + 50vw - var(--x, 0) * var(--u));
+}
+/* Rail that continues to the bottom edge of its stage */
+.line--v.line--end {
+  height: auto;
+  bottom: 0;
+}
+.line--solid.line--h,
+.line--solid.line--v {
+  background: var(--c-line);
+}
+
+/* ============================================================
+   Scroll reveal
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out);
+  transition-delay: var(--delay, 0s);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Mobile-only horizontal grid rule (see <MRule/>); hidden on desktop,
+   where the absolutely positioned Figma lines draw the grid. */
+.m-rule {
+  display: none;
+}
+
+/* ============================================================
+   Mobile: stages become normal flow layouts. The grid keeps only its
+   horizontal lines, drawn full-bleed (edge to edge) like the desktop rules.
+   ============================================================ */
+@media (max-width: 899px) {
+  .stage {
+    aspect-ratio: auto;
+    container-type: normal;
+    padding: clamp(48px, 14vw, 72px) var(--gutter) clamp(40px, 12vw, 64px);
+  }
+  /* First section on a page clears the fixed header */
+  main > .stage-wrap:first-child > .stage {
+    padding-top: clamp(88px, 24vw, 112px);
+  }
+  .m-rule {
+    display: block;
+    flex: none;
+    align-self: stretch;
+    height: 1px;
+    margin: 0 calc(-1 * var(--gutter));
+    border: 0;
+    background: var(--dash-h);
+  }
+  .m-rule--solid {
+    background: var(--c-line);
+  }
+  .stage > * {
+    --u: 1px;
+  }
+  .line {
+    display: none;
+  }
+  .abs {
+    position: relative;
+    left: auto;
+    top: auto;
+  }
+}

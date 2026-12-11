@@ -1,0 +1,388 @@
+/* Shared styles for the sub-pages (Figma frames 1383 × 1015) */
+
+.pageTitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: calc(128 * var(--u));
+  letter-spacing: -0.05em;
+  line-height: 1.22;
+  color: var(--c-white);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+/* Artwork may run past its frame: clip it in its own layer so it never adds
+   scroll space below the grid (the grid lines themselves stay unclipped so
+   they can reach the page edges). */
+.artClip {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* Short pages: grow the section so the rails reach the bottom of the screen.
+   Others/Projects start at the page top; Education follows the Certification
+   frame (1015 design px tall). */
+@media (min-width: 900px) {
+  .fillPage {
+    min-height: 100svh;
+  }
+  .fillRest {
+    min-height: calc(100svh - min(100vw, 1383px) * 1015 / 1383);
+  }
+}
+
+/* ---------------- Projects ---------------- */
+.soon {
+  font-weight: 700;
+  font-size: calc(32 * var(--u));
+  letter-spacing: -0.05em;
+  line-height: 1.22;
+  color: var(--c-main);
+  white-space: nowrap;
+}
+
+.projects {
+  display: contents;
+}
+
+.project {
+  display: contents;
+}
+
+.projNo {
+  font-weight: 500;
+  font-size: calc(128 * var(--u));
+  letter-spacing: -0.05em;
+  line-height: 1.22;
+  color: var(--c-main);
+}
+
+.projCat {
+  font-weight: 700;
+  font-size: calc(32 * var(--u));
+  letter-spacing: -0.05em;
+  line-height: 1.22;
+  color: var(--c-main);
+  white-space: nowrap;
+}
+
+.projName {
+  font-weight: 700;
+  font-size: calc(64 * var(--u));
+  letter-spacing: -0.05em;
+  line-height: 1.22;
+  color: var(--c-white);
+  white-space: nowrap;
+}
+
+.projSummary {
+  width: calc(422 * var(--u));
+  font-weight: 400;
+  font-size: calc(28 * var(--u));
+  line-height: 1.22;
+  color: var(--c-muted);
+}
+
+.projArrow {
+  width: calc(143 * var(--u));
+  height: calc(143 * var(--u));
+  display: grid;
+  place-items: center;
+}
+
+.projArrow img {
+  width: calc(111.34 * var(--u));
+  height: calc(122.41 * var(--u));
+  transform: rotate(135.62deg);
+}
+
+.dot {
+  width: calc(15 * var(--u));
+  height: calc(15 * var(--u));
+  border-radius: 50%;
+  background: var(--c-muted);
+}
+
+/* 143:43 — frosted "coming soon" layer: the list is blurred in place.
+   (filter on the content renders more reliably than backdrop-filter) */
+.blurLayer {
+  position: absolute;
+  inset: 0;
+  filter: blur(calc(14 * var(--u)));
+  opacity: 0.9;
+  pointer-events: none;
+  user-select: none;
+  clip-path: inset(calc(358 * var(--u)) calc(95 * var(--u)) calc(41 * var(--u)) calc(95 * var(--u)));
+}
+
+/* ---------------- Certification ---------------- */
+.certArt {
+  width: calc(895 * var(--u));
+  height: calc(1071 * var(--u));
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.certArt img {
+  position: absolute;
+  left: 0;
+  top: -0.02%;
+  width: 98.51%;
+  height: 110.25%;
+}
+
+.certList {
+  display: contents;
+}
+
+.certItem {
+  font-weight: 500;
+  font-size: calc(32 * var(--u));
+  line-height: 1.22;
+  color: var(--c-white);
+  width: calc(411 * var(--u));
+  transition:
+    color 0.3s,
+    transform 0.5s var(--ease-out);
+}
+
+.certItem:hover {
+  color: var(--c-main);
+  transform: translateX(8px);
+}
+
+.certMore {
+  font-weight: 300;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------------- Educational ---------------- */
+.eduArt {
+  width: calc(904 * var(--u));
+  height: calc(1034 * var(--u));
+  overflow: hidden;
+  opacity: 0.46;
+  pointer-events: none;
+}
+
+.eduArt img {
+  position: absolute;
+  top: 0;
+  left: -22.91%;
+  width: 122.92%;
+  height: 100%;
+}
+
+.eduMask {
+  width: calc(var(--w) * var(--u));
+  height: calc(853 * var(--u));
+  background: var(--c-black);
+  pointer-events: none;
+}
+
+.eduList {
+  display: contents;
+}
+
+.eduItem {
+  display: contents;
+}
+
+.eduPeriod {
+  font-weight: 300;
+  font-size: calc(32 * var(--u));
+  line-height: 1.22;
+  color: var(--c-white);
+  white-space: nowrap;
+}
+
+.eduSchool {
+  font-weight: 700;
+  font-size: calc(40 * var(--u));
+  line-height: 1.22;
+  color: var(--c-main);
+  white-space: nowrap;
+}
+
+.eduProgram {
+  width: calc(475 * var(--u));
+  font-weight: 500;
+  font-size: calc(32 * var(--u));
+  line-height: 1.22;
+  color: var(--c-white);
+}
+
+.past {
+  /* filter (not opacity) so it survives the reveal animation's opacity */
+  filter: opacity(0.75);
+}
+
+/* 145:53 — progressive blur fading the oldest entry (blur grows downward) */
+.fade1 {
+  filter: opacity(0.75) blur(0.5px);
+}
+.fade2 {
+  filter: opacity(0.75) blur(1px);
+}
+.fade3 {
+  filter: opacity(0.75) blur(1.25px);
+}
+
+/* ---------------- Others ---------------- */
+.othersTitle {
+  translate: -50% 0;
+}
+
+.wip {
+  font-weight: 700;
+  font-size: calc(128 * var(--u));
+  letter-spacing: -0.05em;
+  line-height: 1.22;
+  color: var(--c-white);
+  translate: -50% 0;
+}
+
+.tuned {
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(32 * var(--u));
+  line-height: 1.22;
+  color: var(--c-main);
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+/* ---------------- Mobile ---------------- */
+@media (max-width: 899px) {
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(16px, 5vw, 24px);
+  }
+  .pageTitle {
+    font-size: clamp(56px, 17vw, 104px);
+    order: -10;
+  }
+  .clipBottom {
+    overflow: hidden;
+  }
+  .soon {
+    font-size: clamp(17px, 5vw, 22px);
+    order: -9;
+  }
+
+  /* Mobile grid: full-bleed horizontal rules only (12px dash / 12px gap) */
+  .project,
+  .certItem,
+  .eduItem {
+    position: relative;
+  }
+  .project::before,
+  .certItem::before,
+  .eduItem::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(-1 * var(--gutter));
+    right: calc(-1 * var(--gutter));
+    height: 1px;
+    background: var(--dash-h);
+  }
+
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .project {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px clamp(12px, 4vw, 20px);
+    padding: clamp(18px, 5.5vw, 28px) 0;
+  }
+  .projNo {
+    font-size: clamp(44px, 14vw, 72px);
+    grid-row: span 3;
+    line-height: 1;
+  }
+  .projCat {
+    font-size: clamp(14px, 4vw, 18px);
+  }
+  .projName {
+    font-size: clamp(26px, 8.2vw, 40px);
+  }
+  .projSummary {
+    width: auto;
+    font-size: clamp(14px, 4vw, 18px);
+  }
+  .projArrow,
+  .dot {
+    display: none;
+  }
+  .blurLayer {
+    position: static;
+    clip-path: none;
+    filter: blur(6px);
+  }
+
+  .certArt {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    opacity: 0.35;
+  }
+  .certList {
+    display: flex;
+    flex-direction: column;
+  }
+  .certItem {
+    width: auto;
+    font-size: clamp(18px, 5.6vw, 26px);
+    padding: clamp(12px, 3.8vw, 18px) 0;
+  }
+
+  .eduArt,
+  .eduMask {
+    display: none;
+  }
+  .eduList {
+    display: flex;
+    flex-direction: column;
+  }
+  .eduItem {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: clamp(18px, 5.5vw, 26px) 0;
+  }
+  .eduPeriod,
+  .eduProgram {
+    font-size: clamp(15px, 4.6vw, 20px);
+    width: auto;
+  }
+  .eduSchool {
+    font-size: clamp(22px, 6.6vw, 32px);
+    white-space: normal;
+  }
+
+  .othersTitle,
+  .wip,
+  .tuned {
+    translate: none;
+    align-self: center;
+  }
+  .wip {
+    font-size: clamp(72px, 24vw, 140px);
+    margin-top: clamp(48px, 16vw, 96px);
+  }
+  .tuned {
+    font-size: clamp(18px, 5.6vw, 26px);
+    margin-bottom: clamp(48px, 16vw, 96px);
+  }
+}

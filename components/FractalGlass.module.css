@@ -1,0 +1,31 @@
+.glass {
+  --p: 0;
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--sw) * var(--n) * var(--u));
+  height: calc(var(--sh) * var(--u));
+  opacity: var(--o);
+  pointer-events: none;
+  display: flex;
+}
+
+.strip {
+  flex: 0 0 calc(var(--sw) * var(--u));
+  height: 100%;
+  background: url("/images/fractal-strip.png") 0 0 / 100% 100% no-repeat;
+  transform: translateY(calc(var(--p) * var(--dir) * var(--drift) * 1px));
+  will-change: transform;
+}
+
+@media (max-width: 899px) {
+  .glass {
+    left: 0;
+    top: 0;
+    width: 62%;
+    height: 100%;
+  }
+  .strip {
+    flex: 1 1 0;
+  }
+}

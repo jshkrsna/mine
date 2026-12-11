@@ -1,0 +1,292 @@
+.stage {
+  /* Clip the oversized wordmark at the frame bottom, like the Figma frame */
+  clip-path: inset(-120px 0 0 0);
+}
+
+.story {
+  width: calc(445 * var(--u));
+  font-weight: 500;
+  font-size: calc(80 * var(--u));
+  letter-spacing: -0.05em;
+  line-height: 1.22;
+  color: var(--c-main);
+  white-space: nowrap;
+}
+
+.story :global(.serif) {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- ASCII art ---------- */
+.art {
+  display: contents;
+}
+
+.back {
+  width: calc(397 * var(--u));
+  height: calc(544 * var(--u));
+  object-fit: cover;
+}
+
+.eye {
+  width: calc(198 * var(--u));
+  height: calc(168 * var(--u));
+  object-fit: cover;
+  opacity: 0.85;
+}
+
+.dots {
+  width: calc(179 * var(--u));
+  height: calc(188 * var(--u));
+}
+
+.flower {
+  width: calc(446.254 * var(--u));
+  height: calc(474 * var(--u));
+}
+
+.flowerInner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(474 * var(--u));
+  height: calc(446.254 * var(--u));
+  transform: translate(-50%, -50%) rotate(-90deg);
+  overflow: hidden;
+}
+
+.flowerInner img {
+  position: absolute;
+  left: 0;
+  top: -6.22%;
+  width: 100%;
+  height: 106.22%;
+}
+
+.back,
+.flowerInner img {
+  transition:
+    transform 1.2s var(--ease-out),
+    filter 0.6s;
+}
+
+.back:hover,
+.flower:hover .flowerInner img {
+  transform: scale(1.03);
+  filter: brightness(1.15);
+}
+
+/* SEE MORE */
+.seeMore {
+  display: flex;
+  align-items: center;
+  gap: calc(17 * var(--u));
+  font-weight: 500;
+  font-size: calc(20 * var(--u));
+  letter-spacing: 0.01em;
+  line-height: calc(24 * var(--u));
+  color: var(--c-main);
+}
+
+.chev {
+  width: calc(7 * var(--u));
+  height: calc(14 * var(--u));
+  object-fit: contain;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.seeMore:hover .chev {
+  transform: translateX(-5px);
+}
+
+.seeMore span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.4s var(--ease-out);
+}
+
+.seeMore:hover span {
+  background-size: 100% 1px;
+}
+
+/* ---------- Contact ---------- */
+.touch {
+  width: calc(622 * var(--u));
+  font-weight: 500;
+  font-size: calc(96 * var(--u));
+  letter-spacing: -0.05em;
+  line-height: 1.22;
+  color: var(--c-main);
+  white-space: nowrap;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(180.43 * var(--u));
+  height: calc(59.35 * var(--u));
+  border-radius: 2px;
+  font-weight: 500;
+  font-size: calc(28 * var(--u));
+  letter-spacing: -0.05em;
+  transition:
+    background 0.35s var(--ease-out),
+    color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out);
+}
+
+.btnFill {
+  background: var(--c-main);
+  color: var(--c-black);
+}
+
+.btnFill:hover {
+  background: var(--c-accent);
+  color: var(--c-white);
+}
+
+.btnLine {
+  border: 2px solid var(--c-main);
+  color: var(--c-main);
+}
+
+.btnLine:hover {
+  background: var(--c-main);
+  color: var(--c-black);
+}
+
+.socials {
+  display: contents;
+}
+
+.social {
+  font-weight: 700;
+  font-size: calc(20 * var(--u));
+  line-height: 1.22;
+  color: var(--c-white);
+  transition: color 0.3s;
+}
+
+.social:hover {
+  color: var(--c-main);
+}
+
+.logo img {
+  width: calc(80 * var(--u));
+  height: calc(80 * var(--u));
+}
+
+.copy {
+  font-weight: 400;
+  font-size: calc(24 * var(--u));
+  letter-spacing: -0.05em;
+  line-height: 1.22;
+  color: var(--c-white);
+  white-space: nowrap;
+}
+
+/* ---------- Footer wordmark (81:2) ---------- */
+.wordmarkClip {
+  width: calc(1228 * var(--u));
+  height: calc(160 * var(--u)); /* 864 → 1024: ends at the frame bottom */
+  overflow: hidden;
+}
+
+.wordmark {
+  width: calc(1228 * var(--u));
+  height: calc(238 * var(--u));
+  /* Sized so the letters' ink spans exactly the grid lines x 117 → 1318
+     (TeX Gyre Heros Bold, -0.05em tracking). */
+  font-size: calc(235 * var(--u));
+}
+
+/* Ink starts at x 117 (24px into the box); cap tops at y 921 like Figma */
+.wordmark p {
+  margin: 0.0758em 0 0 0.1026em;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 899px) {
+  .stage {
+    clip-path: none;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(16px, 5vw, 24px);
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+  /* "Every journey / has a story" reads as one phrase across the two
+     sections, so this stage starts right under "Every journey" */
+  :global(.stage).stage {
+    padding-top: 0;
+  }
+  .story {
+    order: -2;
+    width: auto;
+    font-size: clamp(44px, 13vw, 72px);
+    margin-top: -0.12em;
+  }
+  /* Only the person on mobile, filling the column */
+  .art {
+    order: -1;
+    display: block;
+    margin-bottom: clamp(4px, 2vw, 12px);
+  }
+  .back {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 397 / 544;
+  }
+  .eye,
+  .dots,
+  .flower {
+    display: none;
+  }
+  .seeMore {
+    order: -1;
+    font-size: clamp(15px, 4.2vw, 18px);
+    gap: 12px;
+    line-height: 1.4;
+  }
+  .chev {
+    width: 7px;
+    height: 14px;
+  }
+  .touch {
+    width: auto;
+    font-size: clamp(44px, 13vw, 72px);
+    white-space: normal;
+  }
+  .btn {
+    width: 100%;
+    height: clamp(48px, 14vw, 60px);
+    font-size: clamp(18px, 5.6vw, 26px);
+  }
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px clamp(20px, 7vw, 40px);
+  }
+  .social {
+    font-size: clamp(16px, 4.6vw, 20px);
+  }
+  .logo {
+    display: none;
+  }
+  .copy {
+    font-size: clamp(13px, 3.6vw, 16px);
+    white-space: normal;
+  }
+  /* Same geometry as desktop, scaled to the column width */
+  .wordmarkClip {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1228 / 160;
+    margin-top: 8px;
+    container-type: inline-size;
+  }
+  .wordmarkClip > * {
+    --u: calc(100cqw / 1228);
+  }
+}

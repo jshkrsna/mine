@@ -1,0 +1,42 @@
+.icon {
+  position: relative;
+  display: block;
+  outline-offset: 6px;
+}
+
+.base,
+.ascii {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition:
+    opacity 0.35s var(--ease-out),
+    filter 0.35s var(--ease-out),
+    transform 0.5s var(--ease-out);
+}
+
+/* Rest: black & white */
+.base {
+  filter: grayscale(1) contrast(1.05) brightness(1.1);
+  opacity: 0.9;
+}
+
+.ascii {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hover / keyboard focus: ASCII texture in the main colour */
+.icon:hover .base,
+.icon:focus-visible .base {
+  opacity: 0;
+  transform: scale(1.06);
+}
+
+.icon:hover .ascii,
+.icon:focus-visible .ascii {
+  opacity: 1;
+  transform: scale(1.06);
+}

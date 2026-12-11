@@ -1,0 +1,235 @@
+.cards,
+.card,
+.stats {
+  display: contents;
+}
+
+.no {
+  font-weight: 500;
+  font-size: calc(64 * var(--u));
+  letter-spacing: 0.01em;
+  line-height: 1.22;
+  color: var(--c-main);
+}
+
+.title {
+  width: calc(343 * var(--u));
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  font-size: calc(48 * var(--u));
+  letter-spacing: -0.05em;
+  line-height: 1.22;
+  color: var(--c-main);
+}
+
+/* "seek for details" chip — frosted glass (Figma: #D4DAFF at 20%).
+   No underline at rest; it draws in on hover / keyboard focus. */
+.seek {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  width: calc(205 * var(--u));
+  height: calc(41 * var(--u));
+  padding-left: calc(16 * var(--u));
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(212, 218, 255, 0.26), rgba(212, 218, 255, 0.16));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px rgba(212, 218, 255, 0.14);
+  backdrop-filter: blur(8px) saturate(1.3);
+  -webkit-backdrop-filter: blur(8px) saturate(1.3);
+  color: var(--c-main);
+  font-weight: 500;
+  font-size: calc(20 * var(--u));
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition:
+    background 0.35s var(--ease-out),
+    color 0.35s var(--ease-out);
+}
+
+.seek span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 1px;
+  transition: background-size 0.35s var(--ease-out);
+}
+
+.seek:hover span,
+.seek:focus-visible span {
+  background-size: 100% 1px;
+}
+
+/* Arrow: bold ↗ drawn in the text colour, sized from the label's font-size so
+   it always matches the text, and centred on the label's line. */
+.seekArrow {
+  flex: none;
+  position: relative;
+  top: 0.0625em; /* lowercase text sits a hair below the line box centre */
+  width: 0.95em;
+  height: 0.95em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.seek:hover {
+  background: var(--c-main);
+  color: var(--c-black);
+}
+
+.seek:hover .seekArrow,
+.seek:focus-visible .seekArrow {
+  transform: translate(2px, -2px);
+}
+
+/* Stats */
+.statValue {
+  font-weight: 700;
+  font-size: calc(96 * var(--u));
+  line-height: 1.15;
+  color: var(--c-main);
+}
+
+.statLabel {
+  margin: 0;
+  font-weight: 700;
+  font-size: calc(32 * var(--u));
+  letter-spacing: -0.05em;
+  line-height: 1.22;
+  color: var(--c-white);
+  white-space: nowrap;
+}
+
+.dots {
+  width: calc(408 * var(--u));
+  height: auto;
+  pointer-events: none;
+}
+
+.journey {
+  width: calc(564 * var(--u));
+  font-weight: 500;
+  font-size: calc(80 * var(--u));
+  letter-spacing: -0.05em;
+  line-height: 1.22;
+  color: var(--c-main);
+  white-space: nowrap;
+}
+
+.journey :global(.serif) {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 899px) {
+  :global(.stage).stage {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-bottom: 0;
+  }
+  .cards {
+    display: flex;
+    flex-direction: column;
+  }
+  /* Number + button share the top row (no dead space beside the title),
+     title runs full width underneath. Solid rule on top, like the desktop
+     card frames. */
+  .card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "no seek"
+      "title title";
+    align-items: center;
+    gap: clamp(10px, 3vw, 16px) 16px;
+    padding: clamp(22px, 6.5vw, 32px) 0;
+  }
+  .card::before,
+  .stats::before,
+  .stats::after {
+    content: "";
+    position: absolute;
+    left: calc(-1 * var(--gutter));
+    right: calc(-1 * var(--gutter));
+    height: 1px;
+  }
+  .card::before,
+  .stats::before {
+    top: 0;
+    background: var(--c-line);
+  }
+  .no {
+    grid-area: no;
+    font-size: clamp(36px, 11vw, 56px);
+    line-height: 1;
+  }
+  .title {
+    grid-area: title;
+    width: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: 0.25em;
+    font-size: clamp(28px, 8.6vw, 44px);
+    line-height: 1.12;
+  }
+  /* Clear glass on mobile: no frost, just a thin rim and reflections */
+  .seek {
+    grid-area: seek;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(212, 218, 255, 0.04) 42%,
+      rgba(212, 218, 255, 0.02) 60%,
+      rgba(212, 218, 255, 0.12) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 0 0 1px rgba(212, 218, 255, 0.3),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    width: max-content;
+    height: clamp(36px, 10vw, 44px);
+    padding-inline: clamp(12px, 3.6vw, 16px);
+    gap: 0.45em;
+    font-size: clamp(14px, 4vw, 18px);
+  }
+  .stats {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: clamp(24px, 7vw, 36px) 0;
+  }
+  .stats::after {
+    bottom: 0;
+    background: var(--dash-h);
+  }
+  .statValue {
+    font-size: clamp(32px, 10.5vw, 56px);
+  }
+  .statLabel {
+    font-size: clamp(13px, 3.6vw, 18px);
+    letter-spacing: -0.02em;
+    white-space: normal;
+  }
+  .dots {
+    display: block;
+    order: 1;
+    width: min(62%, 300px);
+    margin-top: clamp(20px, 6vw, 32px);
+  }
+  .journey {
+    order: 2;
+    width: auto;
+    margin-top: clamp(16px, 5vw, 28px);
+    font-size: clamp(44px, 13vw, 72px);
+  }
+}

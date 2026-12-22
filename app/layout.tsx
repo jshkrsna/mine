@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { Header } from "@/components/Header";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/data/site";
+import DragonflyBackground from "../components/DragonflyBackground";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${heros.variable} ${cormorant.variable}`}>
       <body>
+        <DragonflyBackground />
         <SmoothScroll>
           <Header />
           <main>{children}</main>

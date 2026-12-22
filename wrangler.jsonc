@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "main": ".open-next/worker.js",
-  "name": "mine",
+  "name": "jshkrsna",
   "compatibility_date": "2026-12-08",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
@@ -12,7 +12,7 @@
     {
       // Must match "name" above (self-reference for OpenNext caching)
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "mine"
+      "service": "jshkrsna"
     }
   ],
   "images": {
